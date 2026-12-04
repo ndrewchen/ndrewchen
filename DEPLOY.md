@@ -32,6 +32,13 @@ The **Uptime check** workflow loads the site once a day and checks that the page
 If it fails, GitHub emails you. GitHub pauses scheduled workflows in public repos after 60 days with no
 commits; if you get a notice about that, re-enable it from the Actions tab.
 
+## Visitor stats
+
+GoatCounter counts page views, referrers and countries without cookies:
+https://ndrewchen.goatcounter.com. The script is the last thing in each page's `<body>`; copy it into
+new posts. Visits from `localhost` aren't counted, and ad blockers hide some real visits, so the numbers
+run a little low.
+
 ## Cost
 
 $0 for hosting: GitHub Pages is free for public repos, and no billing account is attached, so there is
@@ -60,8 +67,8 @@ A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.
   these deploy files: no secrets, keys, or personal data beyond what the site itself shows.
 - This repo is named after your username, so GitHub treats it as your profile repo. Adding a `README.md`
   would show it on github.com/ndrewchen; this file is named `DEPLOY.md` to avoid that.
-- Outside services the page loads from: Google Fonts (the name's typeface) and cdnjs (the WebGL library
-  for the tree). Both see visitors' IP addresses.
+- Outside services the pages load from: Google Fonts (the typefaces), cdnjs (the WebGL library for
+  the tree) and GoatCounter (visitor stats). All three see visitors' IP addresses.
 
 ## Change log
 
@@ -78,6 +85,7 @@ Gaps closed while preparing the deploy:
   `.git/info/exclude` on this machine.
 - Added the `writing/` section (a post list and the first post), a Writing link on the home page, and
   the `writing/` folder to the **Deploy site** workflow.
+- Added GoatCounter visitor stats to every page.
 
 ## Tradeoffs
 
