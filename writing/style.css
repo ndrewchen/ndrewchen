@@ -1,0 +1,125 @@
+/* Writing pages: long-form reading in Newsreader on the site's paper tones, one column, light and dark. */
+:root {
+  --bg: #faf9f7;
+  --fg: #22242a;
+  --muted: #6b6e78;
+  --line: #e2ddd4;
+  --panel: #f1eee8;
+  --accent: #3a5a7d;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16171b;
+    --fg: #e7e6e3;
+    --muted: #989ba5;
+    --line: #2d2f36;
+    --panel: #1f2126;
+    --accent: #8fb4dd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16171b;
+  --fg: #e7e6e3;
+  --muted: #989ba5;
+  --line: #2d2f36;
+  --panel: #1f2126;
+  --accent: #8fb4dd;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 1.18rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(2rem, 6vw, 3.5rem) 5rem;
+}
+
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.home {
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.home:hover { color: var(--accent); }
+
+.masthead { margin: 3rem 0 2.5rem; }
+h1 {
+  font-weight: 500;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+  text-wrap: balance;
+}
+.meta { font-family: var(--body); font-size: 0.85rem; color: var(--muted); }
+
+h2 {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 2.75rem 0 1rem;
+  text-wrap: balance;
+}
+p { margin: 0 0 1.2rem; }
+
+/* Your note at the top: set apart from the stories in a soft tinted box, in the sans. */
+.preface {
+  margin: 0 0 0.5rem;
+  padding: 1.35rem 1.5rem 0.25rem;
+  background: var(--panel);
+  border-radius: 12px;
+  font-family: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.preface p { margin: 0 0 1.1rem; }
+@media (max-width: 480px) {
+  .preface { padding: 1.15rem 1.15rem 0.15rem; margin-inline: -0.25rem; }
+}
+
+/* A small stipple, in the same glyphs as the tree on the home page. */
+.stipple {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.5em;
+  color: var(--muted);
+  margin: 2.75rem 0 0.5rem;
+  user-select: none;
+}
+
+.end {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+/* The list of posts */
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.posts li:first-child { border-top: 1px solid var(--line); }
+.posts a { color: var(--fg); text-decoration: none; font-size: 1.35rem; line-height: 1.3; }
+.posts a:hover { color: var(--accent); }
+.posts .meta { display: block; margin-top: 0.25rem; }

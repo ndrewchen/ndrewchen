@@ -1,12 +1,20 @@
 # Deploying ndrewchen.com
 
-The site is five static files: `index.html`, `pfp.webp`, `favicon.svg`, `preview.png` and `robots.txt`.
+The site is static files: the home page (`index.html`, `pfp.webp`, `favicon.svg`, `preview.png`, `robots.txt`)
+and the `writing/` folder.
 GitHub Pages serves them at https://ndrewchen.com from the `main` branch of this repo.
 
 ## Making a change
 
 Edit, commit, and push to `main`. The **Deploy site** workflow publishes the new version in about a minute.
-Only the five files above are published; everything else in the repo stays private to the repo.
+Only those files and the `writing/` folder are published; everything else in the repo stays private to the repo.
+
+## Adding a post
+
+1. Copy `writing/stories-i-want-to-earn/` to `writing/<new-slug>/` and replace the title, date, description,
+   canonical and `og:` URLs, and the text in its `index.html`.
+2. Add the post to the top of the list in `writing/index.html` (newest first).
+3. Push to `main`. It's live at `https://ndrewchen.com/writing/<new-slug>/` in about a minute.
 
 ## Undoing a change
 
@@ -64,10 +72,12 @@ Gaps closed while preparing the deploy:
 - Added search and link-preview tags with real `https://ndrewchen.com/` URLs, a canonical link, and
   light/dark browser theme colors. Removed the staging file `head-tags.html`.
 - Added `robots.txt`: search engines allowed, AI training crawlers asked to stay out.
-- Added the **Deploy site** workflow: publishes only the five site files, one deploy at a time.
+- Added the **Deploy site** workflow: publishes only the site files, one deploy at a time.
 - Added the **Uptime check** workflow: daily check, emails on failure.
 - Added `.gitignore` for macOS `.DS_Store` files. Exploration pages stay out of the repo via
   `.git/info/exclude` on this machine.
+- Added the `writing/` section (a post list and the first post), a Writing link on the home page, and
+  the `writing/` folder to the **Deploy site** workflow.
 
 ## Tradeoffs
 
