@@ -144,9 +144,9 @@
   .socials a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
   .socials svg { width: 1.35rem; height: 1.35rem; display: block; fill: currentColor; }
 
-  /* Writing link, sitting close under the icons. */
+  /* Writing and Running links, sitting close under the icons. */
+  .links { display: flex; gap: 1.25rem; margin-top: -0.6rem; }
   .writing {
-    margin-top: -0.6rem;
     font-size: 0.95rem;
     color: var(--muted);
     text-decoration: underline;
@@ -161,7 +161,7 @@
   @media (pointer: coarse) {
     .socials { gap: 0.25rem; margin: -0.7rem 0 0 -0.7rem; }
     .socials a { padding: 0.7rem; border-radius: 10px; }
-    .writing { padding: 0.7rem 0.5rem; margin: -1.3rem -0.5rem -0.7rem; border-radius: 10px; }
+    .writing { padding: 0.7rem 0.5rem; margin: -0.7rem -0.5rem; border-radius: 10px; }
   }
 
   /* Short, wide screens (a phone on its side): a smaller photo so your info clears the ground. */
@@ -200,7 +200,10 @@
     <li><a href="https://x.com/ndrewchenn" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
     <li><a href="https://codeforces.com/profile/achen.80" aria-label="Codeforces"><svg viewBox="1.714 0.429 20.571 20.571" overflow="visible" aria-hidden="true"><path d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3zm9-4.5c.828 0 1.5.672 1.5 1.5v15c0 .828-.672 1.5-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3zm9 7.5c.828 0 1.5.672 1.5 1.5v7.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V12c0-.828.672-1.5 1.5-1.5h3z"/></svg></a></li>
   </ul>
-  <a class="writing" href="/writing/">Writing</a>
+  <nav class="links" aria-label="Pages">
+    <a class="writing" href="/writing/">Writing</a>
+    <a class="writing" href="/running/">Running</a>
+  </nav>
 </main>
 
 <div class="tune" id="tune" hidden>

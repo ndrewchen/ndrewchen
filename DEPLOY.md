@@ -1,13 +1,13 @@
 # Deploying ndrewchen.com
 
 The site is static files: the home page (`index.html`, `pfp.webp`, `favicon.svg`, `preview.png`, `robots.txt`)
-and the `writing/` folder.
+and the `writing/` and `running/` folders.
 GitHub Pages serves them at https://ndrewchen.com from the `main` branch of this repo.
 
 ## Making a change
 
 Edit, commit, and push to `main`. The **Deploy site** workflow publishes the new version in about a minute.
-Only those files and the `writing/` folder are published; everything else in the repo stays private to the repo.
+Only those files and the `writing/` and `running/` folders are published; everything else in the repo stays private to the repo.
 
 ## Adding a post
 
@@ -15,6 +15,18 @@ Only those files and the `writing/` folder are published; everything else in the
    canonical and `og:` URLs, and the text in its `index.html`.
 2. Add the post to the top of the list in `writing/index.html` (newest first).
 3. Push to `main`. It's live at `https://ndrewchen.com/writing/<new-slug>/` in about a minute.
+
+## Running tools (`running/`)
+
+`running/index.html` lists the tools; add each new tool there, in its own folder, sharing `running/style.css`.
+
+The VDOT calculator is `running/vdot/`: `index.html` is the page, `vdot.js` the running math, `links.js` the
+share-link format, `app.js` the page's behavior.
+The math follows the official VDOT O2 calculator; `npm test` checks it against outputs captured from that
+calculator (`tests/fixtures/vdoto2.json`), and `tests/links.test.js` checks that every kind of run survives a
+share link. Run the tests after any change to `vdot.js` or `links.js`. When you use a new source, add it to the
+calculator's Sources list. Saved runs live in each visitor's browser (localStorage), never on a server. Share
+links carry the selected runs in the URL's #fragment, which browsers don't send to the server either.
 
 ## Undoing a change
 
@@ -86,6 +98,7 @@ Gaps closed while preparing the deploy:
 - Added the `writing/` section (a post list and the first post), a Writing link on the home page, and
   the `writing/` folder to the **Deploy site** workflow.
 - Added GoatCounter visitor stats to every page.
+- Added the running tools page at `running/` with the VDOT calculator at `running/vdot/`, its tests in `tests/`, and `running/` to the **Deploy site** workflow.
 
 ## Tradeoffs
 

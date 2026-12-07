@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171b" media="(prefers-color-scheme: dark)">
+<title>VDOT calculator: training paces and race time predictor · Andrew Chen</title>
+<meta name="description" content="Free VDOT calculator using Jack Daniels' formula. Find your easy, marathon, threshold and interval training paces from a race time, convert race times between 5K, 10K, half marathon and marathon, compare races, or work backwards from an easy pace.">
+<link rel="canonical" href="https://ndrewchen.com/running/vdot/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="VDOT calculator · Andrew Chen">
+<meta property="og:description" content="What pace should my easy runs be? What does my half marathon time predict for a marathon? A free VDOT calculator using Jack Daniels' formula.">
+<meta property="og:url" content="https://ndrewchen.com/running/vdot/">
+<meta property="og:image" content="https://ndrewchen.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/running/style.css">
+<!-- The same questions and answers as the page's FAQ section, for search engines. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "VDOT calculator",
+   "url": "https://ndrewchen.com/running/vdot/",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "description": "Training paces and race time predictions from one run, using Jack Daniels' VDOT formulas.",
+   "author": {
+    "@type": "Person",
+    "name": "Andrew Chen",
+    "url": "https://ndrewchen.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What pace should my easy runs be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Base your training paces on a recent race, not a goal time. Enter the race, then switch the chart to Training. A 20:00 5K is VDOT 49.8, which gives easy runs at 8:16–9:06 per mile, marathon pace 7:18, threshold (tempo) 6:52 and intervals 6:19."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does my 5K, 10K or half marathon time predict for a marathon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enter the race and read the other distances off the chart or the Race times table. A 20:00 5K predicts a 1:31:53 half marathon and a 3:11:23 marathon. A 50:00 10K predicts a 1:50:57 half and a 3:49:39 marathon. A 1:45 half marathon predicts a 3:37:56 marathon. Predictions are most reliable between nearby distances."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What 5K time do I need for a sub-3 or sub-4 marathon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 3:00 marathon is VDOT 53.5, the same as an 18:48 5K, a 38:59 10K or a 1:26:18 half marathon. A 4:00 marathon is VDOT 37.9: a 25:15 5K, a 52:24 10K or a 1:56:10 half."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What pace is a sub-3 or sub-4 marathon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 3:00 marathon is 6:52 per mile (4:16 per km). A 4:00 marathon is 9:09 per mile (5:41 per km). Click the Marathon curve at that pace to see what the rest of your training should look like."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is my tempo or threshold pace?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Threshold pace is a comfortably hard pace you could hold for about an hour in a race. A 20:00 5K gives a threshold pace of 6:52 per mile. A 50:00 10K gives 5:06 per km."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How fast should my 400 m and 1K intervals be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Rep times tab lists them for each run. After a 20:00 5K, interval pace is 1:34 per 400 m and 3:56 per 1K, and repetition pace is 1:28 per 400 m and 0:44 per 200 m."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What pace should my long runs be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In Jack Daniels' system, long runs are at easy pace. After a 20:00 5K that's 8:16–9:06 per mile."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which of my races was the better performance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add both races. The one with the higher VDOT is the stronger run, and the comparison table shows the gap at every distance. A 19:00 5K (VDOT 52.9) is a better run than a 41:00 10K (VDOT 50.5): it's worth a 39:24 10K."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I know my easy pace. What race times does it match?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add a training run instead of a race. Easy running covers a range of paces, so it gives a range of VDOTs: a 9:00 per mile easy pace is VDOT 44.8–50.5, about a 19:45–21:55 5K."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I set training paces from a goal time or a recent race?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From a recent race you ran all out. Paces from a goal time are usually too fast to sustain in training, and a training run or an easy race gives paces that are too slow. Add a new race as your fitness changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is VDOT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "VDOT is Jack Daniels' measure of running fitness, worked out from a race time. A higher VDOT means a faster runner, and races with the same VDOT are equally good performances, whatever the distance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work for slower or beginner runners?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It covers VDOT 10 to 100 and includes the official calculator's adjustment for slower runners. A 35:00 5K is VDOT 25.6, with easy runs at 12:15–13:24 per mile and a predicted 2:40:19 half marathon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I compare my runs with a friend's?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Select the runs and press Share to copy a link. Opening it shows those runs next to the other person's own, without changing what they've saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this the same as Jack Daniels' VDOT calculator?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It uses the formulas from the official VDOT O2 calculator by The Run SMART Project, and its tests check the results against that calculator to the second."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main class="page">
+  <a class="home" href="/running/">&larr; Running</a>
+
+  <h1>VDOT calculator</h1>
+  <p class="subtitle">A one-stop shop for all your pacing needs.</p>
+
+  <div class="preview" id="preview" role="status" hidden>
+    <p id="preview-text"></p>
+    <div class="preview-actions">
+      <button type="button" class="primary" id="preview-keep">Save to my runs</button>
+      <button type="button" id="preview-back">Back to my runs</button>
+    </div>
+  </div>
+
+  <section class="pane" aria-label="Pace by VDOT">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <div class="segmented" role="radiogroup" aria-label="Curves to show">
+          <label><input type="radio" name="lines" value="races" checked> Races</label>
+          <label><input type="radio" name="lines" value="training"> Training</label>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Pace unit">
+          <label><input type="radio" name="unit" value="mi" checked> /mi</label>
+          <label><input type="radio" name="unit" value="km"> /km</label>
+        </div>
+      </div>
+      <p class="add-hint">Click on the chart to add a run, or <button type="button" class="link" id="add-toggle" aria-expanded="false" aria-controls="add-panel">enter a run directly</button></p>
+    </div>
+
+    <div class="add-panel" id="add-panel" hidden>
+      <div class="segmented" role="radiogroup" aria-label="Kind of run">
+        <label><input type="radio" name="mode" value="race" checked> Race</label>
+        <label><input type="radio" name="mode" value="pace"> Training run</label>
+      </div>
+
+      <form id="add-form" novalidate>
+        <div data-mode="race">
+          <div class="fields">
+            <label class="field"><span>Distance</span>
+              <select id="race-distance"></select>
+            </label>
+            <div class="field" id="custom-distance" hidden>
+              <span>Custom distance</span>
+              <div class="row">
+                <input id="custom-value" inputmode="decimal" size="6" placeholder="25" aria-label="Custom distance">
+                <select id="custom-unit" aria-label="Custom distance unit">
+                  <option value="1000">km</option><option value="1609.344">mi</option><option value="1">m</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="fields">
+            <label class="field"><span>Time</span>
+              <input id="race-time" class="num" size="9" inputmode="numeric" autocomplete="off">
+            </label>
+            <span class="or" aria-hidden="true">or</span>
+            <div class="field">
+              <span>Pace</span>
+              <div class="row">
+                <input id="race-pace" class="num" size="6" inputmode="numeric" autocomplete="off" aria-label="Pace">
+                <select id="race-pace-unit" aria-label="Pace unit"><option value="mi">/mi</option><option value="km">/km</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fields" data-mode="pace" hidden>
+          <label class="field"><span>Type of run</span>
+            <select id="pace-zone">
+              <option value="easy">Easy</option>
+              <option value="marathon">Marathon</option>
+              <option value="threshold">Threshold</option>
+              <option value="interval">Interval</option>
+              <option value="repetition">Repetition</option>
+            </select>
+          </label>
+          <div class="field">
+            <span>Pace</span>
+            <div class="row">
+              <input id="pace-value" class="num" size="6" inputmode="numeric" autocomplete="off" aria-label="Pace">
+              <select id="pace-unit" aria-label="Pace unit"><option value="mi">/mi</option><option value="km">/km</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field"><span>Name (optional)</span>
+            <input id="run-label" size="22" placeholder="Spring 10K">
+          </label>
+          <button class="primary" type="submit">Add run</button>
+        </div>
+        <p class="error" id="add-error" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="chart-layout">
+      <div class="chart-col">
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 720 420" role="img" tabindex="0" aria-label="Pace against VDOT"></svg>
+          <button type="button" class="zoom-reset" id="zoom-reset" title="Fit the chart to your runs" hidden>Reset zoom</button>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <p class="readout" id="readout"></p>
+      </div>
+      <aside class="runs" aria-labelledby="runs-heading">
+        <div class="runs-head">
+          <h2 id="runs-heading">Your runs</h2>
+          <button type="button" class="link share" id="share" title="Share a link to the selected runs">Share</button>
+        </div>
+        <div class="share-box" id="share-box" hidden>
+          <div class="share-row">
+            <span id="share-status" role="status"></span>
+            <button type="button" class="icon-btn" id="share-close" aria-label="Close">✕</button>
+          </div>
+          <input id="share-url" readonly aria-label="Link to the selected runs">
+        </div>
+        <p class="hint" id="runs-hint"></p>
+        <ul class="run-list" id="runs"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pane" id="results" aria-labelledby="results-heading">
+    <div class="toolbar">
+      <h2 id="results-heading">Compare</h2>
+      <div class="tabs" role="tablist" aria-label="Comparison">
+        <button type="button" role="tab" id="tab-equivalents" aria-controls="panel-equivalents">Race times</button>
+        <button type="button" role="tab" id="tab-training" aria-controls="panel-training">Training paces</button>
+        <button type="button" role="tab" id="tab-reps" aria-controls="panel-reps">Rep times</button>
+      </div>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div role="tabpanel" id="panel-equivalents" aria-labelledby="tab-equivalents" class="scroll"><table id="equivalents"></table></div>
+    <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" class="scroll" hidden><table id="training"></table></div>
+    <div role="tabpanel" id="panel-reps" aria-labelledby="tab-reps" hidden>
+      <p class="reps-for" id="reps-for-row"></p>
+      <div class="scroll"><table id="reps"></table></div>
+    </div>
+  </section>
+
+  <details class="collapsible faq">
+    <summary><h2>FAQ</h2></summary>
+    <h3>What pace should my easy runs be?</h3>
+    <p>Base your training paces on a recent race, not a goal time. Enter the race, then switch the chart to Training. A 20:00 5K is VDOT 49.8, which gives easy runs at 8:16–9:06 per mile, marathon pace 7:18, threshold (tempo) 6:52 and intervals 6:19.</p>
+    <h3>What does my 5K, 10K or half marathon time predict for a marathon?</h3>
+    <p>Enter the race and read the other distances off the chart or the Race times table. A 20:00 5K predicts a 1:31:53 half marathon and a 3:11:23 marathon. A 50:00 10K predicts a 1:50:57 half and a 3:49:39 marathon. A 1:45 half marathon predicts a 3:37:56 marathon. Predictions are most reliable between nearby distances.</p>
+    <h3>What 5K time do I need for a sub-3 or sub-4 marathon?</h3>
+    <p>A 3:00 marathon is VDOT 53.5, the same as an 18:48 5K, a 38:59 10K or a 1:26:18 half marathon. A 4:00 marathon is VDOT 37.9: a 25:15 5K, a 52:24 10K or a 1:56:10 half.</p>
+    <h3>What pace is a sub-3 or sub-4 marathon?</h3>
+    <p>A 3:00 marathon is 6:52 per mile (4:16 per km). A 4:00 marathon is 9:09 per mile (5:41 per km). Click the Marathon curve at that pace to see what the rest of your training should look like.</p>
+    <h3>What is my tempo or threshold pace?</h3>
+    <p>Threshold pace is a comfortably hard pace you could hold for about an hour in a race. A 20:00 5K gives a threshold pace of 6:52 per mile. A 50:00 10K gives 5:06 per km.</p>
+    <h3>How fast should my 400 m and 1K intervals be?</h3>
+    <p>The Rep times tab lists them for each run. After a 20:00 5K, interval pace is 1:34 per 400 m and 3:56 per 1K, and repetition pace is 1:28 per 400 m and 0:44 per 200 m.</p>
+    <h3>What pace should my long runs be?</h3>
+    <p>In Jack Daniels' system, long runs are at easy pace. After a 20:00 5K that's 8:16–9:06 per mile.</p>
+    <h3>Which of my races was the better performance?</h3>
+    <p>Add both races. The one with the higher VDOT is the stronger run, and the comparison table shows the gap at every distance. A 19:00 5K (VDOT 52.9) is a better run than a 41:00 10K (VDOT 50.5): it's worth a 39:24 10K.</p>
+    <h3>I know my easy pace. What race times does it match?</h3>
+    <p>Add a training run instead of a race. Easy running covers a range of paces, so it gives a range of VDOTs: a 9:00 per mile easy pace is VDOT 44.8–50.5, about a 19:45–21:55 5K.</p>
+    <h3>Should I set training paces from a goal time or a recent race?</h3>
+    <p>From a recent race you ran all out. Paces from a goal time are usually too fast to sustain in training, and a training run or an easy race gives paces that are too slow. Add a new race as your fitness changes.</p>
+    <h3>What is VDOT?</h3>
+    <p>VDOT is Jack Daniels' measure of running fitness, worked out from a race time. A higher VDOT means a faster runner, and races with the same VDOT are equally good performances, whatever the distance.</p>
+    <h3>Does it work for slower or beginner runners?</h3>
+    <p>Yes. It covers VDOT 10 to 100 and includes the official calculator's adjustment for slower runners. A 35:00 5K is VDOT 25.6, with easy runs at 12:15–13:24 per mile and a predicted 2:40:19 half marathon.</p>
+    <h3>Can I compare my runs with a friend's?</h3>
+    <p>Yes. Select the runs and press Share to copy a link. Opening it shows those runs next to the other person's own, without changing what they've saved.</p>
+    <h3>Is this the same as Jack Daniels' VDOT calculator?</h3>
+    <p>Yes. It uses the formulas from the official VDOT O2 calculator by The Run SMART Project, and its tests check the results against that calculator to the second.</p>
+  </details>
+
+  <details class="collapsible">
+    <summary><h2>Sources</h2></summary>
+    <p>The math here comes from these pages. Thank you to their authors.</p>
+    <ul class="sources">
+      <li><a href="https://vdoto2.com/calculator">VDOT O2 running calculator</a> (The Run SMART Project)</li>
+      <li>Jack Daniels and Jimmy Gilbert, <em>Oxygen Power: Performance Tables for Distance Runners</em> (1979)</li>
+      <li>Jack Daniels, <em>Daniels' Running Formula</em></li>
+      <li><a href="https://calculator.academy/vdot-calculator/">Calculator Academy</a></li>
+      <li><a href="https://getfitcraft.com/tools/vdot-calculator">FitCraft</a></li>
+      <li><a href="https://runcalcs.pages.dev/race-prediction/vdot-calculator">RunCalcs</a></li>
+      <li><a href="https://healthcalculatoronline.pages.dev/vdot-calculator">Health Calculator Online</a></li>
+      <li><a href="https://fitmetriclab-com.pages.dev/en/tools/running/vdot-calculator/">FitMetricLab</a></li>
+      <li><a href="https://rundida.com/tools/vdot-calculator/">RunDida</a></li>
+      <li><a href="https://the5krunner.com/tools/running-calculators/vdot-calculator/">the5krunner</a></li>
+      <li><a href="https://www.runningahead.com/forums/post/21df4d69e0974b1e91bc4542f9aa851d">RunningAhead forum</a></li>
+      <li><a href="https://www.goodreads.com/notes/57293990-daniels-running-formula/1412810-hilmi?page=3">Goodreads notes on <em>Daniels' Running Formula</em></a></li>
+      <li><a href="https://www.panix.com/~elflord/running/VdotApplet.html">VDOT applet by elflord</a></li>
+      <li><a href="https://forum.intervals.icu/t/script-for-calculating-jack-daniels-vdot/131024">intervals.icu forum</a></li>
+    </ul>
+    <p class="hint">
+      VDOT is a trademark of The Run SMART Project. This page isn't affiliated with Jack Daniels or The Run SMART Project. For their coaching and apps,
+      visit <a href="https://vdoto2.com">vdoto2.com</a>.
+    </p>
+  </details>
+</main>
+<script type="module" src="/running/vdot/app.js"></script>
+<!-- Visitor stats: GoatCounter, no cookies. Dashboard: https://ndrewchen.goatcounter.com -->
+<script data-goatcounter="https://ndrewchen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/vdot.test.js && node tests/links.test.js"
+  }
+}
